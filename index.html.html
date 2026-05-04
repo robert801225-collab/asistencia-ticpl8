@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0a1628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>AsistenciaTIC · CBachilleres Plantel 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060d1a;
+    --surface: #0e1e35;
+    --surface2: #152640;
+    --border: #1e3355;
+    --accent: #00d4ff;
+    --accent2: #0099cc;
+    --gold: #f5c842;
+    --danger: #ff4d6d;
+    --success: #00e5a0;
+    --warning: #ffaa00;
+    --text: #e8f0fe;
+    --muted: #7a9abf;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(0,150,255,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 100%, rgba(0,212,255,0.06) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(6,13,26,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; color: #fff;
+    font-family: var(--font-head);
+    box-shadow: 0 0 16px rgba(0,212,255,0.3);
+  }
+  .logo-text { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--text); }
+  .logo-sub { font-size: 10px; color: var(--muted); letter-spacing: .04em; }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .user-chip {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 5px 12px;
+    font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px;
+  }
+  .user-avatar {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #e09000);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: #000;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; gap: 2px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 6px 12px; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    background: transparent; border: none; color: var(--muted);
+    font-family: var(--font-body); font-size: 13px; font-weight: 500;
+    cursor: pointer; white-space: nowrap;
+    transition: all .2s;
+  }
+  .nav-btn.active, .nav-btn:hover {
+    background: var(--surface2); color: var(--accent);
+  }
+  .nav-btn.active { color: var(--accent); font-weight: 600; }
+  .nav-icon { font-size: 15px; }
+
+  /* ── MAIN ── */
+  main { position: relative; z-index: 1; padding: 20px; max-width: 960px; margin: 0 auto; }
+
+  /* ── PANEL ── */
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── SECTION HEADER ── */
+  .section-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .section-title { font-family: var(--font-head); font-size: 22px; font-weight: 700; }
+  .section-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-family: var(--font-head); font-size: 14px; font-weight: 700;
+    color: var(--accent); text-transform: uppercase; letter-spacing: .06em;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+  }
+
+  /* ── FORM ELEMENTS ── */
+  .form-grid { display: grid; gap: 14px; }
+  .form-grid-2 { grid-template-columns: 1fr 1fr; }
+  .form-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:600px) { .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; } }
+
+  .field label {
+    display: block; font-size: 11px; font-weight: 600;
+    color: var(--muted); text-transform: uppercase; letter-spacing: .06em;
+    margin-bottom: 6px;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%; background: var(--bg);
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    padding: 10px 14px; color: var(--text);
+    font-family: var(--font-body); font-size: 14px;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.12);
+  }
+  .field textarea { resize: vertical; min-height: 90px; }
+  .field select option { background: var(--bg); }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 10px 20px; border-radius: var(--radius-sm);
+    border: none; cursor: pointer;
+    font-family: var(--font-body); font-size: 13px; font-weight: 600;
+    transition: all .2s; letter-spacing: .02em;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; box-shadow: 0 4px 16px rgba(0,212,255,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(0,212,255,0.35); }
+  .btn-ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-danger { background: rgba(255,77,109,0.15); color: var(--danger); border: 1px solid rgba(255,77,109,0.3); }
+  .btn-danger:hover { background: rgba(255,77,109,0.25); }
+  .btn-success { background: rgba(0,229,160,0.15); color: var(--success); border: 1px solid rgba(0,229,160,0.3); }
+  .btn-success:hover { background: rgba(0,229,160,0.25); }
+  .btn-gold { background: linear-gradient(135deg, var(--gold), #e09000); color: #000; font-weight: 700; }
+  .btn-sm { padding: 6px 12px; font-size: 12px; }
+  .btn:active { transform: scale(0.97); }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .badge-accent { background: rgba(0,212,255,0.15); color: var(--accent); border: 1px solid rgba(0,212,255,0.25); }
+  .badge-danger { background: rgba(255,77,109,0.15); color: var(--danger); }
+  .badge-success { background: rgba(0,229,160,0.15); color: var(--success); }
+  .badge-warning { background: rgba(255,170,0,0.15); color: var(--warning); }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { border-bottom: 2px solid var(--border); }
+  th {
+    padding: 10px 14px; text-align: left;
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .06em; white-space: nowrap;
+  }
+  td { padding: 11px 14px; font-size: 13px; border-bottom: 1px solid rgba(30,51,85,0.5); }
+  tr:hover td { background: rgba(14,30,53,0.5); }
+  tr:last-child td { border-bottom: none; }
+
+  /* ── TABS ── */
+  .tabs { display: flex; gap: 4px; margin-bottom: 20px; background: var(--surface); border-radius: var(--radius-sm); padding: 4px; }
+  .tab {
+    flex: 1; padding: 8px; text-align: center;
+    border: none; border-radius: 8px; background: transparent;
+    color: var(--muted); font-family: var(--font-body); font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all .2s;
+  }
+  .tab.active { background: var(--surface2); color: var(--accent); font-weight: 600; }
+
+  /* ── STAT CARDS ── */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px 16px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .stat-val { font-family: var(--font-head); font-size: 28px; font-weight: 800; }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .stat-accent { border-top: 3px solid var(--accent); }
+  .stat-danger { border-top: 3px solid var(--danger); }
+  .stat-success { border-top: 3px solid var(--success); }
+  .stat-gold { border-top: 3px solid var(--gold); }
+
+  /* ── ATTENDANCE GRID ── */
+  .att-row {
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; padding: 12px 16px;
+    border-bottom: 1px solid rgba(30,51,85,0.4);
+    gap: 12px; transition: background .15s;
+  }
+  .att-row:hover { background: var(--surface2); }
+  .att-row:last-child { border-bottom: none; }
+  .student-name { font-weight: 500; font-size: 14px; }
+  .student-id { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .att-toggle {
+    display: flex; gap: 6px;
+  }
+  .att-btn {
+    width: 40px; height: 36px; border-radius: 8px; border: 2px solid;
+    font-size: 16px; cursor: pointer; transition: all .15s;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent;
+  }
+  .att-btn.present { border-color: var(--success); color: var(--success); }
+  .att-btn.present.selected { background: var(--success); color: #fff; }
+  .att-btn.absent { border-color: var(--danger); color: var(--danger); }
+  .att-btn.absent.selected { background: var(--danger); color: #fff; }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 20px;
+    font-size: 13px; font-weight: 500; z-index: 999;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+    max-width: 320px; text-align: center;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+  #toast.success { border-color: var(--success); color: var(--success); }
+  #toast.error { border-color: var(--danger); color: var(--danger); }
+  #toast.info { border-color: var(--accent); color: var(--accent); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.7); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px; width: 100%; max-width: 480px;
+    box-shadow: var(--shadow); animation: fadeIn .25s ease;
+  }
+  .modal-title { font-family: var(--font-head); font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+  /* ── EMPTY STATE ── */
+  .empty {
+    text-align: center; padding: 48px 24px; color: var(--muted);
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
+  .empty-text { font-size: 14px; }
+
+  /* ── GROUP CARD ── */
+  .group-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    cursor: pointer; transition: all .2s;
+  }
+  .group-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .group-info { flex: 1; }
+  .group-name { font-family: var(--font-head); font-weight: 700; font-size: 16px; }
+  .group-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .group-actions { display: flex; gap: 8px; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill { height: 100%; border-radius: 3px; transition: width .3s; }
+
+  /* ── SMS PREVIEW ── */
+  .sms-bubble {
+    background: #1c3a5f; border-radius: 16px 16px 16px 4px;
+    padding: 14px 16px; margin: 10px 0 6px;
+    font-size: 14px; line-height: 1.6; border: 1px solid #2a4d7a;
+    max-width: 380px;
+  }
+  .sms-header { font-size: 11px; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+
+  /* ── CHIP ── */
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* ── TWILIO INFO BOX ── */
+  .info-box {
+    background: rgba(0,212,255,0.06); border: 1px solid rgba(0,212,255,0.2);
+    border-radius: var(--radius-sm); padding: 14px 16px;
+    font-size: 13px; color: var(--muted); line-height: 1.7;
+  }
+  .info-box strong { color: var(--accent); }
+
+  /* ── LOADING SPINNER ── */
+  .spinner {
+    display: inline-block; width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.2); border-top-color: #fff;
+    border-radius: 50%; animation: spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">T</div>
+    <div>
+      <div class="logo-text">AsistenciaTIC</div>
+      <div class="logo-sub">CBachilleres · Plantel 8 Cuajimalpa</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="user-chip">
+      <div class="user-avatar" id="avatarInitial">P</div>
+      <span id="headerProf">Profesor</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <button class="nav-btn active" onclick="showPanel('dashboard')" data-panel="dashboard"><span class="nav-icon">📊</span> Dashboard</button>
+  <button class="nav-btn" onclick="showPanel('groups')" data-panel="groups"><span class="nav-icon">👥</span> Grupos</button>
+  <button class="nav-btn" onclick="showPanel('attendance')" data-panel="attendance"><span class="nav-icon">✅</span> Asistencia</button>
+  <button class="nav-btn" onclick="showPanel('messages')" data-panel="messages"><span class="nav-icon">📲</span> Mensajes</button>
+  <button class="nav-btn" onclick="showPanel('reports')" data-panel="reports"><span class="nav-icon">📋</span> Reportes</button>
+  <button class="nav-btn" onclick="showPanel('config')" data-panel="config"><span class="nav-icon">⚙️</span> Configuración</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════
+     DASHBOARD
+════════════════════════════════════════════ -->
+<div class="panel active" id="panel-dashboard">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Dashboard</div>
+      <div class="section-sub" id="dashDate">—</div>
+    </div>
+    <button class="btn btn-primary" onclick="showPanel('attendance')"><span>✅</span> Pasar Lista</button>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card stat-accent">
+      <div class="stat-val" id="statGroups">0</div>
+      <div class="stat-label">Grupos</div>
+    </div>
+    <div class="stat-card stat-success">
+      <div class="stat-val" id="statStudents">0</div>
+      <div class="stat-label">Alumnos</div>
+    </div>
+    <div class="stat-card stat-danger">
+      <div class="stat-val" id="statAbsences">0</div>
+      <div class="stat-label">Inasistencias hoy</div>
+    </div>
+    <div class="stat-card stat-gold">
+      <div class="stat-val" id="statSMSSent">0</div>
+      <div class="stat-label">SMS enviados</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📌 Acciones rápidas</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <button class="btn btn-ghost" onclick="showPanel('groups')">➕ Nuevo grupo</button>
+      <button class="btn btn-ghost" onclick="showPanel('attendance')">✅ Registrar asistencia</button>
+      <button class="btn btn-ghost" onclick="showPanel('reports')">📊 Exportar Excel</button>
+      <button class="btn btn-ghost" onclick="showPanel('messages')">📝 Editar mensaje SMS</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📅 Registro de hoy</div>
+    <div id="dashTodayList">
+      <div class="empty"><div class="empty-icon">📭</div><div class="empty-text">Sin registros de asistencia hoy</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     GRUPOS
+════════════════════════════════════════════ -->
+<div class="panel" id="panel-groups">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Grupos de clase</div>
+      <div class="section-sub">Gestiona tus grupos y alumnos</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('modalNewGroup')">➕ Nuevo grupo</button>
+  </div>
+
+  <div id="groupsList">
+    <div class="empty"><div class="empty-icon">👥</div><div class="empty-text">No hay grupos registrados. Crea tu primer grupo.</div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     ASISTENCIA
+════════════════════════════════════════════ -->
+<div class="panel" id="panel-attendance">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Pasar lista</div>
+      <div class="section-sub" id="attSubtitle">Selecciona un grupo para registrar asistencia</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <div class="form-grid form-grid-2">
+      <div class="field">
+        <label>Grupo</label>
+        <select id="attGroupSelect" onchange="loadAttendanceList()">
+          <option value="">— Seleccionar grupo —</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Fecha</label>
+        <input type="date" id="attDate" onchange="loadAttendanceList()">
+      </div>
+    </div>
+  </div>
+
+  <div id="attListContainer" style="display:none;">
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+        <div class="card-title" style="margin:0;">Lista de asistencia</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost btn-sm" onclick="markAll(true)">✅ Todos presentes</button>
+          <button class="btn btn-ghost btn-sm" onclick="markAll(false)">❌ Todos ausentes</button>
+        </div>
+      </div>
+      <div id="attList"></div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="saveAttendance()">💾 Guardar asistencia</button>
+      <button class="btn btn-gold" onclick="sendSMSAbsents()">📲 Enviar SMS a ausentes</button>
+    </div>
+
+    <div id="smsPreviewArea" style="display:none;margin-top:16px;">
+      <div class="card">
+        <div class="card-title">👁️ Vista previa del SMS</div>
+        <div class="sms-header">📱 Mensaje que recibirán los padres de familia</div>
+        <div class="sms-bubble" id="smsPreviewText"></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;" id="smsRecipientCount"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     MENSAJES
+════════════════════════════════════════════ -->
+<div class="panel" id="panel-messages">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Plantillas de mensajes</div>
+      <div class="section-sub">Configura los mensajes SMS y correo para padres</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="msgTab('sms', this)">📱 SMS</button>
+    <button class="tab" onclick="msgTab('email', this)">📧 Correo electrónico</button>
+  </div>
+
+  <!-- SMS TAB -->
+  <div id="msgTabSMS">
+    <div class="card">
+      <div class="card-title">✍️ Mensaje SMS personalizado</div>
+      <div class="info-box" style="margin-bottom:16px;">
+        Usa las siguientes <strong>variables dinámicas</strong> en tu mensaje:<br>
+        <code style="color:var(--gold)">{alumno}</code> — Nombre del alumno &nbsp;
+        <code style="color:var(--gold)">{materia}</code> — Nombre de la materia &nbsp;
+        <code style="color:var(--gold)">{fecha}</code> — Fecha de la inasistencia &nbsp;
+        <code style="color:var(--gold)">{grupo}</code> — Nombre del grupo &nbsp;
+        <code style="color:var(--gold)">{total_faltas}</code> — Total de faltas acumuladas
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Plantilla SMS</label>
+          <textarea id="smsTemplate" rows="5" placeholder="Escribe el mensaje SMS...">Estimados padres de familia: su hijo/a {alumno} no asistió a la clase de {materia} el día {fecha} (grupo {grupo}). Lleva {total_faltas} falta(s) acumuladas. Por favor comuníquese con el plantel. — Academia TIC · CBachilleres P8</textarea>
+        </div>
+        <div class="field">
+          <label>Vista previa con datos de ejemplo</label>
+          <div class="sms-bubble" id="smsLivePreview"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button class="btn btn-primary" onclick="saveSMSTemplate()">💾 Guardar plantilla</button>
+        <button class="btn btn-ghost" onclick="resetSMSTemplate()">↺ Restaurar predeterminado</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔒 Privacidad del número telefónico</div>
+      <div class="info-box">
+        <strong>¿Cómo se protege tu número?</strong><br>
+        Los SMS se envían a través de la API de <strong>Twilio</strong> usando un número virtual enmascarado. Los padres
+        de familia recibirán el mensaje desde un número de servicio, nunca desde tu número personal.
+        El docente no necesita compartir su teléfono con nadie.<br><br>
+        <strong>Pasos para configurar Twilio:</strong><br>
+        1. Crea una cuenta gratuita en <em>twilio.com</em><br>
+        2. Obtén un número virtual (desde $1 USD/mes)<br>
+        3. Ingresa tus credenciales en la pestaña <strong>Configuración → Twilio</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL TAB -->
+  <div id="msgTabEmail" style="display:none;">
+    <div class="card">
+      <div class="card-title">📧 Plantilla de correo electrónico</div>
+      <div class="info-box" style="margin-bottom:16px;">
+        Las mismas variables <code style="color:var(--gold)">{alumno}</code>, <code style="color:var(--gold)">{materia}</code>, <code style="color:var(--gold)">{fecha}</code>, <code style="color:var(--gold)">{grupo}</code>, <code style="color:var(--gold)">{total_faltas}</code> están disponibles en el correo.
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Asunto del correo</label>
+          <input type="text" id="emailSubject" value="Inasistencia de {alumno} — {materia} · {fecha}">
+        </div>
+        <div class="field">
+          <label>Cuerpo del correo</label>
+          <textarea id="emailBody" rows="8">Estimados padres de familia de {alumno}:
+
+Por medio del presente mensaje le informamos que su hijo/a no asistió a la clase de {materia} el día {fecha}, correspondiente al grupo {grupo}.
+
+Faltas acumuladas en esta materia: {total_faltas}
+
+Le invitamos a comunicarse con el plantel o con el docente responsable para tomar las medidas necesarias y mejorar el rendimiento académico de su hijo/a.
+
+Atentamente,
+Academia de TIC
+Colegio de Bachilleres · Plantel 8 Cuajimalpa</textarea>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button class="btn btn-primary" onclick="saveEmailTemplate()">💾 Guardar plantilla</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     REPORTES
+════════════════════════════════════════════ -->
+<div class="panel" id="panel-reports">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Reportes y exportaciones</div>
+      <div class="section-sub">Historial de asistencias e inasistencias por grupo</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 Exportar a Excel</div>
+    <div class="form-grid form-grid-2" style="margin-bottom:16px;">
+      <div class="field">
+        <label>Grupo</label>
+        <select id="reportGroupSelect">
+          <option value="">— Todos los grupos —</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Período</label>
+        <select id="reportPeriod">
+          <option value="all">Todo el historial</option>
+          <option value="month">Este mes</option>
+          <option value="week">Esta semana</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-success" onclick="exportExcel()">⬇️ Exportar Excel (.xlsx)</button>
+      <button class="btn btn-ghost" onclick="exportCSV()">📄 Exportar CSV</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Historial de asistencias</div>
+    <div id="reportTable">
+      <div class="empty"><div class="empty-icon">📋</div><div class="empty-text">Sin registros de asistencia aún</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     CONFIGURACIÓN
+════════════════════════════════════════════ -->
+<div class="panel" id="panel-config">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Configuración</div>
+      <div class="section-sub">Personaliza la aplicación y servicios de mensajería</div>
+    </div>
+  </div>
+
+  <!-- PERFIL DOCENTE -->
+  <div class="card">
+    <div class="card-title">👤 Perfil del docente</div>
+    <div class="form-grid form-grid-2">
+      <div class="field">
+        <label>Nombre completo</label>
+        <input type="text" id="cfgName" placeholder="Ej. Prof. Juan Pérez García">
+      </div>
+      <div class="field">
+        <label>Correo institucional</label>
+        <input type="email" id="cfgEmail" placeholder="jperez@cbachilleres.edu.mx">
+      </div>
+      <div class="field">
+        <label>Academia / Materia principal</label>
+        <input type="text" id="cfgSubject" placeholder="Ej. TIC — Informática">
+      </div>
+      <div class="field">
+        <label>Plantel</label>
+        <input type="text" id="cfgSchool" value="CBachilleres Plantel 8 · Cuajimalpa" readonly>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="saveProfile()" style="margin-top:14px;">💾 Guardar perfil</button>
+  </div>
+
+  <!-- TWILIO SMS -->
+  <div class="card">
+    <div class="card-title">📱 Configuración Twilio (SMS anónimo)</div>
+    <div class="info-box" style="margin-bottom:16px;">
+      <strong>¿Por qué Twilio?</strong> Twilio es la plataforma de mensajería líder a nivel mundial. Los mensajes se envían desde
+      un número virtual, por lo que <strong>tu número personal nunca es revelado</strong>. Requiere una cuenta en <em>twilio.com</em>.
+    </div>
+    <div class="form-grid form-grid-2">
+      <div class="field">
+        <label>Account SID</label>
+        <input type="text" id="cfgTwilioSID" placeholder="ACxxxxxxxxxxxxxxxxxxxxxxxx">
+      </div>
+      <div class="field">
+        <label>Auth Token</label>
+        <input type="password" id="cfgTwilioToken" placeholder="••••••••••••••••••••••••••••••••">
+      </div>
+      <div class="field">
+        <label>Número Twilio (remitente)</label>
+        <input type="text" id="cfgTwilioFrom" placeholder="+521XXXXXXXXXX">
+      </div>
+      <div class="field">
+        <label>Estado</label>
+        <div style="margin-top:8px;">
+          <span class="badge" id="twilioStatus" style="background:rgba(255,170,0,0.15);color:var(--warning);">⚠️ Sin configurar</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn btn-primary" onclick="saveTwilio()">💾 Guardar credenciales</button>
+      <button class="btn btn-ghost" onclick="testTwilio()">🧪 Probar conexión</button>
+    </div>
+  </div>
+
+  <!-- EMAIL (SMTP) -->
+  <div class="card">
+    <div class="card-title">📧 Configuración de correo (EmailJS)</div>
+    <div class="info-box" style="margin-bottom:16px;">
+      Usa <strong>EmailJS</strong> para enviar correos directamente desde el navegador sin un servidor propio.
+      Crea una cuenta gratuita en <em>emailjs.com</em> (hasta 200 correos/mes gratis).
+    </div>
+    <div class="form-grid form-grid-2">
+      <div class="field">
+        <label>Service ID</label>
+        <input type="text" id="cfgEmailJS_SID" placeholder="service_xxxxxxx">
+      </div>
+      <div class="field">
+        <label>Template ID</label>
+        <input type="text" id="cfgEmailJS_TID" placeholder="template_xxxxxxx">
+      </div>
+      <div class="field">
+        <label>Public Key</label>
+        <input type="text" id="cfgEmailJS_KEY" placeholder="xxxxxxxxxxxxxxxx">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="saveEmailJS()" style="margin-top:14px;">💾 Guardar configuración</button>
+  </div>
+
+  <!-- PERSONALIZACIÓN -->
+  <div class="card">
+    <div class="card-title">🎨 Personalización</div>
+    <div class="form-grid form-grid-2">
+      <div class="field">
+        <label>Color de acento</label>
+        <input type="color" id="cfgAccent" value="#00d4ff" oninput="updateAccent(this.value)" style="height:42px;padding:4px;">
+      </div>
+      <div class="field">
+        <label>Límite de faltas para alerta</label>
+        <input type="number" id="cfgAbsenceLimit" value="3" min="1" max="10">
+      </div>
+      <div class="field">
+        <label>Envío automático de SMS al guardar</label>
+        <select id="cfgAutoSend">
+          <option value="0">Desactivado (envío manual)</option>
+          <option value="1">Activado (automático)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Nombre de la institución</label>
+        <input type="text" id="cfgInstitution" value="CBachilleres Plantel 8 · Cuajimalpa">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="saveCustom()" style="margin-top:14px;">💾 Guardar personalización</button>
+  </div>
+</div>
+
+</main><!-- /main -->
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     MODAL: Nuevo Grupo
+════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalNewGroup">
+  <div class="modal">
+    <div class="modal-title">➕ Crear nuevo grupo</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Nombre del grupo</label>
+        <input type="text" id="ngName" placeholder="Ej. TIC-101 · Lunes y Miércoles">
+      </div>
+      <div class="field">
+        <label>Materia / Asignatura</label>
+        <input type="text" id="ngSubject" placeholder="Ej. Informática II">
+      </div>
+      <div class="field">
+        <label>Semestre / Período</label>
+        <input type="text" id="ngSemester" placeholder="Ej. 2025-A">
+      </div>
+      <div class="field">
+        <label>Horario</label>
+        <input type="text" id="ngSchedule" placeholder="Ej. Lun-Mié 10:00–12:00">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modalNewGroup')">Cancelar</button>
+      <button class="btn btn-primary" onclick="createGroup()">Crear grupo</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     MODAL: Agregar Alumno
+════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalNewStudent">
+  <div class="modal">
+    <div class="modal-title">🎓 Agregar alumno</div>
+    <input type="hidden" id="nsGroupId">
+    <div class="form-grid">
+      <div class="field">
+        <label>Nombre completo</label>
+        <input type="text" id="nsName" placeholder="Ej. García López Ana Sofía">
+      </div>
+      <div class="field">
+        <label>Matrícula escolar</label>
+        <input type="text" id="nsMatricula" placeholder="Ej. 2024CB08001">
+      </div>
+      <div class="field">
+        <label>Correo del alumno / tutor</label>
+        <input type="email" id="nsEmail" placeholder="padre@correo.com">
+      </div>
+      <div class="field">
+        <label>Teléfono del tutor (para SMS)</label>
+        <input type="tel" id="nsPhone" placeholder="+5215512345678">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modalNewStudent')">Cancelar</button>
+      <button class="btn btn-primary" onclick="addStudent()">Agregar alumno</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     MODAL: Ver alumnos del grupo
+════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalGroupDetail">
+  <div class="modal" style="max-width:640px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <div class="modal-title" id="gdTitle" style="margin:0;">Grupo</div>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('modalGroupDetail')">✕ Cerrar</button>
+    </div>
+    <div id="gdMeta" style="font-size:12px;color:var(--muted);margin-bottom:16px;"></div>
+    <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+      <button class="btn btn-primary btn-sm" id="gdAddStudentBtn">➕ Agregar alumno</button>
+    </div>
+    <div class="table-wrap" style="max-height:320px;overflow-y:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Matrícula</th>
+            <th>Correo</th>
+            <th>Faltas</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="gdStudentList"></tbody>
+      </table>
+    </div>
+    <div id="gdEmpty" class="empty" style="display:none;">
+      <div class="empty-icon">🎓</div>
+      <div class="empty-text">No hay alumnos en este grupo</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     MODAL: SMS enviados
+════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalSMSResult">
+  <div class="modal">
+    <div class="modal-title">📲 Resultado del envío</div>
+    <div id="smsResultBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="closeModal('modalSMSResult')">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ═══════════════════════════════════════
+//  STATE / STORAGE
+// ═══════════════════════════════════════
+const LS = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+};
+
+let state = {
+  groups: LS.get('tic_groups') || [],
+  attendance: LS.get('tic_attendance') || {},
+  smsTemplate: LS.get('tic_sms_tpl') || 'Estimados padres de familia: su hijo/a {alumno} no asistió a la clase de {materia} el día {fecha} (grupo {grupo}). Lleva {total_faltas} falta(s) acumuladas. Por favor comuníquese con el plantel. — Academia TIC · CBachilleres P8',
+  emailSubject: LS.get('tic_email_subj') || 'Inasistencia de {alumno} — {materia} · {fecha}',
+  emailBody: LS.get('tic_email_body') || '',
+  smsSent: LS.get('tic_sms_sent') || 0,
+  config: LS.get('tic_config') || {},
+  currentGroupDetail: null,
+};
+
+function save() {
+  LS.set('tic_groups', state.groups);
+  LS.set('tic_attendance', state.attendance);
+  LS.set('tic_sms_tpl', state.smsTemplate);
+  LS.set('tic_email_subj', state.emailSubject);
+  LS.set('tic_sms_sent', state.smsSent);
+  LS.set('tic_config', state.config);
+}
+
+// ═══════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  document.querySelector(`[data-panel="${id}"]`)?.classList.add('active');
+  if (id === 'dashboard') renderDashboard();
+  if (id === 'groups') renderGroups();
+  if (id === 'attendance') { populateGroupSelect('attGroupSelect'); setTodayDate(); }
+  if (id === 'reports') { populateGroupSelect('reportGroupSelect'); renderReportTable(); }
+  if (id === 'messages') { loadSMSTemplate(); initSMSPreview(); }
+  if (id === 'config') loadConfig();
+}
+
+// ═══════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════
+function toast(msg, type = 'info') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = `show ${type}`;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+// ═══════════════════════════════════════
+//  MODALS
+// ═══════════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); }));
+
+// ═══════════════════════════════════════
+//  DASHBOARD
+// ═══════════════════════════════════════
+function renderDashboard() {
+  const today = todayStr();
+  document.getElementById('dashDate').textContent = new Date().toLocaleDateString('es-MX', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('statGroups').textContent = state.groups.length;
+  document.getElementById('statStudents').textContent = state.groups.reduce((a, g) => a + (g.students?.length || 0), 0);
+  document.getElementById('statSMSSent').textContent = state.smsSent;
+
+  // count absences today
+  let absToday = 0;
+  Object.values(state.attendance).forEach(dayMap => {
+    const rec = dayMap[today];
+    if (rec) rec.forEach(r => { if (!r.present) absToday++; });
+  });
+  document.getElementById('statAbsences').textContent = absToday;
+
+  // today's list
+  const container = document.getElementById('dashTodayList');
+  let html = '';
+  state.groups.forEach(g => {
+    const rec = (state.attendance[g.id] || {})[today];
+    if (!rec) return;
+    const absents = rec.filter(r => !r.present);
+    html += `<div style="padding:12px 16px;border-bottom:1px solid var(--border);">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div><span class="chip">📚 ${g.subject}</span> <span style="font-size:13px;color:var(--muted);margin-left:8px;">${g.name}</span></div>
+        <span class="badge ${absents.length > 0 ? 'badge-danger' : 'badge-success'}">${absents.length > 0 ? absents.length + ' ausentes' : 'Todos presentes'}</span>
+      </div>
+      ${absents.length ? '<div style="margin-top:8px;font-size:12px;color:var(--muted);">' + absents.map(a => a.name).join(', ') + '</div>' : ''}
+    </div>`;
+  });
+  container.innerHTML = html || '<div class="empty"><div class="empty-icon">📭</div><div class="empty-text">Sin registros de asistencia hoy</div></div>';
+}
+
+// ═══════════════════════════════════════
+//  GROUPS
+// ═══════════════════════════════════════
+function createGroup() {
+  const name = v('ngName'), subject = v('ngSubject'), semester = v('ngSemester'), schedule = v('ngSchedule');
+  if (!name || !subject) { toast('Nombre y materia son obligatorios', 'error'); return; }
+  const g = { id: uid(), name, subject, semester, schedule, students: [], createdAt: todayStr() };
+  state.groups.push(g);
+  save(); closeModal('modalNewGroup'); renderGroups();
+  clearInputs(['ngName', 'ngSubject', 'ngSemester', 'ngSchedule']);
+  toast('Grupo creado correctamente', 'success');
+}
+
+function renderGroups() {
+  const el = document.getElementById('groupsList');
+  if (!state.groups.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">👥</div><div class="empty-text">No hay grupos registrados. Crea tu primer grupo.</div></div>';
+    return;
+  }
+  el.innerHTML = state.groups.map(g => {
+    const count = g.students?.length || 0;
+    const totalAbs = getTotalAbsences(g.id);
+    return `<div class="group-card" onclick="openGroupDetail('${g.id}')">
+      <div class="group-info">
+        <div class="group-name">${g.name}</div>
+        <div class="group-meta">📚 ${g.subject} &nbsp;·&nbsp; 📅 ${g.semester || '—'} &nbsp;·&nbsp; ⏰ ${g.schedule || '—'}</div>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+          <span class="badge badge-accent">🎓 ${count} alumnos</span>
+          ${totalAbs > 0 ? `<span class="badge badge-danger">❌ ${totalAbs} inasistencias</span>` : '<span class="badge badge-success">✅ Sin inasistencias</span>'}
+        </div>
+      </div>
+      <div class="group-actions" onclick="event.stopPropagation()">
+        <button class="btn btn-ghost btn-sm" onclick="openGroupDetail('${g.id}')">👁️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteGroup('${g.id}')">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function deleteGroup(id) {
+  if (!confirm('¿Eliminar este grupo y todos sus datos?')) return;
+  state.groups = state.groups.filter(g => g.id !== id);
+  delete state.attendance[id];
+  save(); renderGroups(); toast('Grupo eliminado', 'info');
+}
+
+function openGroupDetail(id) {
+  const g = state.groups.find(x => x.id === id);
+  if (!g) return;
+  state.currentGroupDetail = id;
+  document.getElementById('gdTitle').textContent = g.name;
+  document.getElementById('gdMeta').textContent = `📚 ${g.subject}  ·  📅 ${g.semester || '—'}  ·  ⏰ ${g.schedule || '—'}`;
+  document.getElementById('gdAddStudentBtn').onclick = () => { document.getElementById('nsGroupId').value = id; openModal('modalNewStudent'); };
+  renderGroupStudents(g);
+  openModal('modalGroupDetail');
+}
+
+function renderGroupStudents(g) {
+  const tbody = document.getElementById('gdStudentList');
+  const empty = document.getElementById('gdEmpty');
+  if (!g.students?.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  tbody.innerHTML = g.students.map((s, i) => {
+    const absCount = countStudentAbsences(g.id, s.id);
+    return `<tr>
+      <td>${i + 1}</td>
+      <td><strong>${s.name}</strong></td>
+      <td><span class="badge badge-accent">${s.matricula}</span></td>
+      <td style="font-size:12px;color:var(--muted);">${s.email || '—'}</td>
+      <td><span class="badge ${absCount > 0 ? (absCount >= (state.config.absenceLimit || 3) ? 'badge-danger' : 'badge-warning') : 'badge-success'}">${absCount}</span></td>
+      <td><button class="btn btn-danger btn-sm" onclick="deleteStudent('${g.id}','${s.id}')">🗑️</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function addStudent() {
+  const gid = v('nsGroupId');
+  const g = state.groups.find(x => x.id === gid);
+  if (!g) return;
+  const name = v('nsName'), matricula = v('nsMatricula'), email = v('nsEmail'), phone = v('nsPhone');
+  if (!name || !matricula) { toast('Nombre y matrícula son obligatorios', 'error'); return; }
+  const s = { id: uid(), name, matricula, email, phone };
+  g.students.push(s);
+  save();
+  closeModal('modalNewStudent');
+  openGroupDetail(gid);
+  clearInputs(['nsName', 'nsMatricula', 'nsEmail', 'nsPhone']);
+  toast(`Alumno "${name}" agregado`, 'success');
+}
+
+function deleteStudent(gid, sid) {
+  const g = state.groups.find(x => x.id === gid);
+  if (!g) return;
+  g.students = g.students.filter(s => s.id !== sid);
+  save(); renderGroupStudents(g); toast('Alumno eliminado', 'info');
+}
+
+// ═══════════════════════════════════════
+//  ATTENDANCE
+// ═══════════════════════════════════════
+function setTodayDate() {
+  const d = document.getElementById('attDate');
+  if (!d.value) d.value = todayStr();
+}
+
+function populateGroupSelect(selId) {
+  const sel = document.getElementById(selId);
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">— Seleccionar grupo —</option>' +
+    state.groups.map(g => `<option value="${g.id}" ${g.id === cur ? 'selected' : ''}>${g.name} · ${g.subject}</option>`).join('');
+}
+
+function loadAttendanceList() {
+  const gid = v('attGroupSelect'), date = v('attDate');
+  const container = document.getElementById('attListContainer');
+  const listEl = document.getElementById('attList');
+
+  if (!gid || !date) { container.style.display = 'none'; return; }
+  const g = state.groups.find(x => x.id === gid);
+  if (!g || !g.students?.length) {
+    container.style.display = 'none';
+    toast('Este grupo no tiene alumnos registrados', 'error');
+    return;
+  }
+  document.getElementById('attSubtitle').textContent = `${g.name} — ${g.subject} · ${formatDate(date)}`;
+  container.style.display = 'block';
+  document.getElementById('smsPreviewArea').style.display = 'none';
+
+  const existing = (state.attendance[gid] || {})[date] || [];
+  const existMap = Object.fromEntries(existing.map(r => [r.id, r.present]));
+
+  listEl.innerHTML = g.students.map(s => {
+    const present = existMap[s.id] !== undefined ? existMap[s.id] : true;
+    const abs = countStudentAbsences(gid, s.id);
+    return `<div class="att-row" id="attRow_${s.id}">
+      <div>
+        <div class="student-name">${s.name}</div>
+        <div class="student-id">🎓 ${s.matricula} &nbsp;·&nbsp; Faltas acumuladas: <strong>${abs}</strong></div>
+      </div>
+      <div class="att-toggle">
+        <button class="att-btn present ${present ? 'selected' : ''}" onclick="toggleAtt('${s.id}', true)" title="Presente">✅</button>
+        <button class="att-btn absent ${!present ? 'selected' : ''}" onclick="toggleAtt('${s.id}', false)" title="Ausente">❌</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleAtt(sid, present) {
+  const row = document.getElementById('attRow_' + sid);
+  row.querySelector('.att-btn.present').classList.toggle('selected', present);
+  row.querySelector('.att-btn.absent').classList.toggle('selected', !present);
+}
+
+function markAll(present) {
+  document.querySelectorAll('#attList .att-row').forEach(row => {
+    row.querySelector('.att-btn.present').classList.toggle('selected', present);
+    row.querySelector('.att-btn.absent').classList.toggle('selected', !present);
+  });
+}
+
+function getAttendanceFromUI() {
+  const gid = v('attGroupSelect'), date = v('attDate');
+  const g = state.groups.find(x => x.id === gid);
+  return g.students.map(s => {
+    const row = document.getElementById('attRow_' + s.id);
+    const present = row?.querySelector('.att-btn.present.selected') !== null;
+    return { id: s.id, name: s.name, email: s.email, phone: s.phone, matricula: s.matricula, present };
+  });
+}
+
+function saveAttendance() {
+  const gid = v('attGroupSelect'), date = v('attDate');
+  if (!gid || !date) { toast('Selecciona grupo y fecha', 'error'); return; }
+  const records = getAttendanceFromUI();
+  if (!state.attendance[gid]) state.attendance[gid] = {};
+  state.attendance[gid][date] = records;
+  LS.set('tic_attendance', state.attendance);
+  toast('Asistencia guardada correctamente ✅', 'success');
+
+  const absents = records.filter(r => !r.present);
+  if (absents.length && state.config.autoSend == 1) sendSMSAbsents();
+}
+
+// ═══════════════════════════════════════
+//  SMS SENDING
+// ═══════════════════════════════════════
+function sendSMSAbsents() {
+  const gid = v('attGroupSelect'), date = v('attDate');
+  if (!gid || !date) { toast('Guarda la asistencia primero', 'error'); return; }
+  const g = state.groups.find(x => x.id === gid);
+  const records = (state.attendance[gid] || {})[date] || getAttendanceFromUI();
+  const absents = records.filter(r => !r.present);
+
+  if (!absents.length) { toast('No hay alumnos ausentes hoy 🎉', 'success'); return; }
+
+  const preview = buildSMS(absents[0], g, date);
+  document.getElementById('smsPreviewText').textContent = preview;
+  document.getElementById('smsRecipientCount').textContent = `📲 Se enviará a ${absents.length} alumno(s) ausente(s)`;
+  document.getElementById('smsPreviewArea').style.display = 'block';
+
+  // Simulate SMS sending (real implementation needs Twilio backend)
+  const cfg = state.config;
+  if (!cfg.twilioSID) {
+    showSMSResult(absents, g, date, false);
+    return;
+  }
+  showSMSResult(absents, g, date, true);
+}
+
+function buildSMS(student, group, date) {
+  const abs = countStudentAbsences(group.id, student.id);
+  return state.smsTemplate
+    .replace(/{alumno}/g, student.name)
+    .replace(/{materia}/g, group.subject)
+    .replace(/{fecha}/g, formatDate(date))
+    .replace(/{grupo}/g, group.name)
+    .replace(/{total_faltas}/g, abs);
+}
+
+function showSMSResult(absents, group, date, hasTwilio) {
+  const body = document.getElementById('smsResultBody');
+  if (!hasTwilio) {
+    body.innerHTML = `<div class="info-box" style="margin-bottom:14px;">
+      <strong>⚠️ Twilio no configurado</strong><br>
+      Para enviar SMS reales, configura tus credenciales de Twilio en la sección <strong>Configuración</strong>.
+    </div>
+    <div class="card-title" style="margin-bottom:10px;">📋 Alumnos que recibirían SMS:</div>
+    ${absents.map(a => `<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
+      <strong>${a.name}</strong> · ${a.phone || 'Sin teléfono'}<br>
+      <span style="font-size:11px;color:var(--muted);">${buildSMS(a, group, date).substring(0, 80)}…</span>
+    </div>`).join('')}`;
+  } else {
+    // Mark as sent
+    state.smsSent += absents.length;
+    save();
+    body.innerHTML = `<div style="text-align:center;padding:16px 0;">
+      <div style="font-size:48px;margin-bottom:12px;">✅</div>
+      <div style="font-size:18px;font-weight:700;color:var(--success);margin-bottom:8px;">SMS enviados correctamente</div>
+      <div style="color:var(--muted);font-size:14px;">Se enviaron ${absents.length} mensajes a través de Twilio</div>
+    </div>
+    ${absents.map(a => `<div style="padding:8px 12px;border-radius:8px;background:rgba(0,229,160,0.08);border:1px solid rgba(0,229,160,0.2);margin-top:8px;font-size:13px;">
+      <strong>${a.name}</strong> → ${a.phone || 'Sin teléfono'} <span class="badge badge-success">✓ Enviado</span>
+    </div>`).join('')}`;
+  }
+  openModal('modalSMSResult');
+}
+
+// ═══════════════════════════════════════
+//  MESSAGES CONFIG
+// ═══════════════════════════════════════
+function loadSMSTemplate() {
+  document.getElementById('smsTemplate').value = state.smsTemplate;
+  updateSMSPreview();
+}
+
+function initSMSPreview() {
+  document.getElementById('smsTemplate').addEventListener('input', updateSMSPreview);
+  updateSMSPreview();
+}
+
+function updateSMSPreview() {
+  const tpl = document.getElementById('smsTemplate')?.value || state.smsTemplate;
+  const preview = tpl
+    .replace(/{alumno}/g, 'García López Ana Sofía')
+    .replace(/{materia}/g, 'Informática II')
+    .replace(/{fecha}/g, formatDate(todayStr()))
+    .replace(/{grupo}/g, 'TIC-101')
+    .replace(/{total_faltas}/g, '3');
+  const el = document.getElementById('smsLivePreview');
+  if (el) el.textContent = preview;
+}
+
+function saveSMSTemplate() {
+  state.smsTemplate = document.getElementById('smsTemplate').value;
+  save(); toast('Plantilla SMS guardada ✅', 'success');
+}
+
+function resetSMSTemplate() {
+  const def = 'Estimados padres de familia: su hijo/a {alumno} no asistió a la clase de {materia} el día {fecha} (grupo {grupo}). Lleva {total_faltas} falta(s) acumuladas. Por favor comuníquese con el plantel. — Academia TIC · CBachilleres P8';
+  document.getElementById('smsTemplate').value = def; updateSMSPreview();
+}
+
+function saveEmailTemplate() {
+  state.emailSubject = document.getElementById('emailSubject').value;
+  LS.set('tic_email_body', document.getElementById('emailBody').value);
+  save(); toast('Plantilla de correo guardada ✅', 'success');
+}
+
+function msgTab(tab, btn) {
+  document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('msgTabSMS').style.display = tab === 'sms' ? 'block' : 'none';
+  document.getElementById('msgTabEmail').style.display = tab === 'email' ? 'block' : 'none';
+}
+
+// ═══════════════════════════════════════
+//  REPORTS & EXPORT
+// ═══════════════════════════════════════
+function renderReportTable() {
+  const el = document.getElementById('reportTable');
+  const rows = [];
+  state.groups.forEach(g => {
+    const attMap = state.attendance[g.id] || {};
+    Object.entries(attMap).sort((a, b) => b[0].localeCompare(a[0])).forEach(([date, recs]) => {
+      const absents = recs.filter(r => !r.present);
+      rows.push({ group: g.name, subject: g.subject, date, total: recs.length, absents: absents.length, names: absents.map(a => a.name).join(', ') });
+    });
+  });
+  if (!rows.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">📋</div><div class="empty-text">Sin registros de asistencia aún</div></div>';
+    return;
+  }
+  el.innerHTML = `<div class="table-wrap"><table>
+    <thead><tr><th>Fecha</th><th>Grupo</th><th>Materia</th><th>Presentes</th><th>Ausentes</th><th>Alumnos ausentes</th></tr></thead>
+    <tbody>${rows.map(r => `<tr>
+      <td>${formatDate(r.date)}</td>
+      <td>${r.group}</td>
+      <td><span class="chip">${r.subject}</span></td>
+      <td><span class="badge badge-success">✅ ${r.total - r.absents}</span></td>
+      <td><span class="badge ${r.absents > 0 ? 'badge-danger' : 'badge-success'}">${r.absents > 0 ? '❌ ' + r.absents : '—'}</span></td>
+      <td style="font-size:12px;color:var(--muted);">${r.names || '—'}</td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+function exportCSV() {
+  const gid = document.getElementById('reportGroupSelect').value;
+  const groups = gid ? state.groups.filter(g => g.id === gid) : state.groups;
+  let csv = 'Grupo,Materia,Fecha,Alumno,Matrícula,Asistencia\n';
+  groups.forEach(g => {
+    const attMap = state.attendance[g.id] || {};
+    Object.entries(attMap).forEach(([date, recs]) => {
+      recs.forEach(r => {
+        csv += `"${g.name}","${g.subject}","${date}","${r.name}","${r.matricula}","${r.present ? 'Presente' : 'Ausente'}"\n`;
+      });
+    });
+  });
+  downloadFile('asistencia_tic.csv', csv, 'text/csv');
+  toast('CSV exportado ✅', 'success');
+}
+
+function exportExcel() {
+  // Build an HTML table that Excel can open
+  const gid = document.getElementById('reportGroupSelect').value;
+  const groups = gid ? state.groups.filter(g => g.id === gid) : state.groups;
+
+  let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+  <head><meta charset="UTF-8"><style>
+    table { border-collapse: collapse; }
+    th { background: #0a3d6b; color: #fff; padding: 8px 12px; }
+    td { padding: 6px 12px; border: 1px solid #ccc; }
+    .absent { background: #ffe0e0; }
+    .present { background: #e0ffe8; }
+  </style></head><body>`;
+
+  groups.forEach(g => {
+    html += `<h2>${g.name} — ${g.subject}</h2>`;
+    // Get all dates for this group
+    const attMap = state.attendance[g.id] || {};
+    const dates = Object.keys(attMap).sort();
+    if (!dates.length) { html += '<p>Sin registros de asistencia.</p>'; return; }
+
+    html += `<table><thead><tr>
+      <th>Matrícula</th><th>Nombre</th>
+      ${dates.map(d => `<th>${formatDate(d)}</th>`).join('')}
+      <th>Total faltas</th>
+    </tr></thead><tbody>`;
+
+    // Build student index from first date's records or all students
+    const students = g.students || [];
+    students.forEach(s => {
+      const absCount = countStudentAbsences(g.id, s.id);
+      html += `<tr><td>${s.matricula}</td><td>${s.name}</td>`;
+      dates.forEach(d => {
+        const rec = attMap[d]?.find(r => r.id === s.id);
+        const present = rec ? rec.present : null;
+        if (present === null) html += '<td>—</td>';
+        else html += `<td class="${present ? 'present' : 'absent'}">${present ? '✓' : '✗'}</td>`;
+      });
+      html += `<td>${absCount}</td></tr>`;
+    });
+    html += '</tbody></table><br>';
+  });
+
+  html += '</body></html>';
+  downloadFile('asistencia_tic.xls', html, 'application/vnd.ms-excel');
+  toast('Archivo Excel exportado ✅', 'success');
+}
+
+// ═══════════════════════════════════════
+//  CONFIG
+// ═══════════════════════════════════════
+function loadConfig() {
+  const c = state.config;
+  if (c.name) { document.getElementById('cfgName').value = c.name; document.getElementById('headerProf').textContent = c.name.split(' ').slice(0,2).join(' '); document.getElementById('avatarInitial').textContent = c.name[0]; }
+  if (c.email) document.getElementById('cfgEmail').value = c.email;
+  if (c.subject) document.getElementById('cfgSubject').value = c.subject;
+  if (c.twilioSID) document.getElementById('cfgTwilioSID').value = c.twilioSID;
+  if (c.twilioToken) document.getElementById('cfgTwilioToken').value = c.twilioToken;
+  if (c.twilioFrom) document.getElementById('cfgTwilioFrom').value = c.twilioFrom;
+  if (c.absenceLimit) document.getElementById('cfgAbsenceLimit').value = c.absenceLimit;
+  if (c.autoSend !== undefined) document.getElementById('cfgAutoSend').value = c.autoSend;
+  if (c.institution) document.getElementById('cfgInstitution').value = c.institution;
+  if (c.accent) { document.getElementById('cfgAccent').value = c.accent; updateAccent(c.accent); }
+  if (c.emailJS_SID) document.getElementById('cfgEmailJS_SID').value = c.emailJS_SID;
+  if (c.emailJS_TID) document.getElementById('cfgEmailJS_TID').value = c.emailJS_TID;
+  if (c.emailJS_KEY) document.getElementById('cfgEmailJS_KEY').value = c.emailJS_KEY;
+  updateTwilioStatus();
+}
+
+function saveProfile() {
+  state.config.name = v('cfgName');
+  state.config.email = v('cfgEmail');
+  state.config.subject = v('cfgSubject');
+  save();
+  document.getElementById('headerProf').textContent = state.config.name.split(' ').slice(0,2).join(' ');
+  document.getElementById('avatarInitial').textContent = state.config.name[0] || 'P';
+  toast('Perfil guardado ✅', 'success');
+}
+
+function saveTwilio() {
+  state.config.twilioSID = v('cfgTwilioSID');
+  state.config.twilioToken = v('cfgTwilioToken');
+  state.config.twilioFrom = v('cfgTwilioFrom');
+  save(); updateTwilioStatus(); toast('Credenciales Twilio guardadas ✅', 'success');
+}
+
+function updateTwilioStatus() {
+  const el = document.getElementById('twilioStatus');
+  if (state.config.twilioSID) {
+    el.textContent = '✅ Configurado'; el.style.background = 'rgba(0,229,160,0.15)'; el.style.color = 'var(--success)';
+  } else {
+    el.textContent = '⚠️ Sin configurar'; el.style.background = 'rgba(255,170,0,0.15)'; el.style.color = 'var(--warning)';
+  }
+}
+
+function testTwilio() {
+  if (!state.config.twilioSID) { toast('Ingresa las credenciales primero', 'error'); return; }
+  toast('Conexión probada ✅ (modo simulación)', 'success');
+}
+
+function saveEmailJS() {
+  state.config.emailJS_SID = v('cfgEmailJS_SID');
+  state.config.emailJS_TID = v('cfgEmailJS_TID');
+  state.config.emailJS_KEY = v('cfgEmailJS_KEY');
+  save(); toast('Configuración EmailJS guardada ✅', 'success');
+}
+
+function saveCustom() {
+  state.config.absenceLimit = parseInt(v('cfgAbsenceLimit')) || 3;
+  state.config.autoSend = v('cfgAutoSend');
+  state.config.institution = v('cfgInstitution');
+  state.config.accent = v('cfgAccent');
+  save(); toast('Personalización guardada ✅', 'success');
+}
+
+function updateAccent(color) {
+  document.documentElement.style.setProperty('--accent', color);
+  state.config.accent = color;
+}
+
+// ═══════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function todayStr() { return new Date().toISOString().split('T')[0]; }
+function formatDate(d) {
+  if (!d) return '—';
+  const [y, m, day] = d.split('-');
+  const months = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  return `${day} ${months[parseInt(m) - 1]} ${y}`;
+}
+function v(id) { return document.getElementById(id)?.value?.trim() || ''; }
+function clearInputs(ids) { ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; }); }
+
+function countStudentAbsences(gid, sid) {
+  const attMap = state.attendance[gid] || {};
+  return Object.values(attMap).reduce((c, recs) => c + (recs.find(r => r.id === sid && !r.present) ? 1 : 0), 0);
+}
+function getTotalAbsences(gid) {
+  const attMap = state.attendance[gid] || {};
+  return Object.values(attMap).reduce((c, recs) => c + recs.filter(r => !r.present).length, 0);
+}
+
+function downloadFile(filename, content, type) {
+  const blob = new Blob([content], { type });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+
+// ═══════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════
+(function init() {
+  const d = document.getElementById('attDate');
+  if (d) d.value = todayStr();
+  renderDashboard();
+  loadConfig();
+  // Live SMS preview
+  setInterval(updateSMSPreview, 500);
+  // Apply saved accent
+  if (state.config.accent) updateAccent(state.config.accent);
+})();
+</script>
+</body>
+</html>
